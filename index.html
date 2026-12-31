@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Samuel Dody Purnama</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { background: #e9e9e9; }
+    body { margin: 0; color: #111; font: 10pt/11.55pt "Times New Roman", "Liberation Serif", Times, serif; }
+
+    /* ---------- Language Toggle Toolbar (Hidden when printing) ---------- */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .toolbar button {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #111827;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toolbar button:hover { background: #f3f4f6; }
+    .toolbar button.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    .toolbar .print-btn {
+      margin-left: 6px;
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .toolbar .print-btn:hover { background: #1d4ed8; }
+
+    /* Toggle visibility based on active language */
+    html[lang="id"] [data-lang="en"] { display: none !important; }
+    html[lang="en"] [data-lang="id"] { display: none !important; }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18pt auto;
+      padding: 36pt;
+      background: #fff;
+      box-shadow: 0 3pt 15pt #0002;
+    }
+
+    h1, h2, h3, p, ul, dl, dd, dt { margin: 0; }
+    h1 { font-size: 12pt; line-height: 14pt; font-weight: bold; }
+    h2 { font-size: 10pt; line-height: 12pt; font-weight: bold; letter-spacing: .3pt; }
+    a { color: #00e; text-decoration: underline; word-break: break-all; }
+
+    /* ---------- identity ---------- */
+    .identity { text-align: center; }
+    .identity .contact { font-size: 9pt; line-height: 14pt; margin-top: 2pt; }
+
+    /* ---------- summary ---------- */
+    .summary { margin-top: 14pt; text-align: justify; }
+
+    /* ---------- section title ---------- */
+    .section-title {
+      margin-top: 16pt;
+      padding-bottom: 2pt;
+      border-bottom: .55pt solid #111;
+    }
+    section + .section-title,
+    .section-title:first-of-type { margin-top: 16pt; }
+
+    /* ---------- experience / education role block ---------- */
+    .role { margin-top: 8pt; }
+    .role .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      line-height: 13.2pt;
+    }
+    .role .row span:last-child,
+    .role .row strong:last-child { text-align: right; white-space: nowrap; }
+    .role .job { font-style: italic; }
+
+    /* ---------- bullet lists ---------- */
+    .bullets { margin-top: 4pt; padding-left: 0; list-style: none; }
+    .bullets li {
+      position: relative;
+      padding-left: 14pt;
+      margin-bottom: 4pt;
+      text-align: justify;
+    }
+    .bullets li::before { content: "•"; position: absolute; left: 0; }
+    .bullets li:last-child { margin-bottom: 0; }
+
+    /* ---------- technical skills ---------- */
+    .skills { margin-top: 6pt; }
+    .skill {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 4pt;
+    }
+    .skill:last-child { margin-bottom: 0; }
+    .skill .dot { flex: 0 0 13pt; }
+    .skill .label { flex: 0 0 108pt; padding-right: 6pt; }
+    .skill .value { flex: 1 1 auto; text-align: justify; min-width: 0; }
+
+    /* ---------- soft skills (2-column grid) ---------- */
+    .soft-skills {
+      margin-top: 6pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 12pt;
+      row-gap: 4pt;
+    }
+    .soft-skills .cell { display: flex; gap: 6pt; }
+
+    /* ---------- portfolio project entries ---------- */
+    .project { margin-top: 16pt; }
+    .project:first-child { margin-top: 0; }
+    .project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 12pt;
+    }
+    .project-heading .project-name { position: relative; padding-left: 14pt; }
+    .project-heading .project-name::before { content: "•"; position: absolute; left: 0; }
+    .project-heading .confidential { font-weight: bold; }
+    .project-heading .date { white-space: nowrap; text-align: right; }
+    .project-copy { margin-top: 4pt; padding-left: 14pt; text-align: justify; }
+    .project-copy p { margin-bottom: 6pt; }
+    .project-copy p:last-child { margin-bottom: 0; }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      html, body { background: #fff; }
+      .no-print { display: none !important; }
+      .page { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toolbar Switcher (tidak tampil saat di-print) -->
+  <div class="toolbar no-print" role="toolbar" aria-label="Language switcher">
+    <button type="button" id="btn-id" class="active" onclick="setLang('id')">ID</button>
+    <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
+  </div>
+
+  <main aria-label="CV Samuel Dody Purnama">
+    <article class="page" aria-label="Halaman pertama">
+      <header class="identity">
+        <h1>SAMUEL DODY PURNAMA</h1>
+        <p class="contact">
+          <span data-lang="id">0822 6427 4973</span>
+          <span data-lang="en">+62 822 6427 4973</span>
+          | <a href="mailto:sammdo.work@gmail.com">sammdo.work@gmail.com</a>
+          | Surakarta, Indonesia
+        </p>
+      </header>
+
+      <!-- SUMMARY -->
+      <p class="summary" data-lang="id">Junior Software Engineer dengan pengalaman mengembangkan aplikasi web terkhusus sistem ERP internal perusahaan dan aplikasi penunjang bisnis untuk perusahaan. Berpengalaman menggunakan Go, TypeScript, Next.js, React.js, PHP, Laravel, dll dalam pengembangan aplikasi web yang scalable dan maintainable. Terbiasa memanfaatkan AI coding tools untuk brainstorming, menunjang efisiensi kerja, dan meningkatkan produktivitas. Memiliki kemampuan belajar yang cepat dan adaptif terhadap teknologi baru.</p>
+      <p class="summary" data-lang="en">Junior Software Engineer experienced in developing web applications, particularly internal company ERP systems and business support tools. Skilled in Go, TypeScript, Next.js, React.js, PHP, and Laravel for building scalable and maintainable web applications. Regularly leverages AI coding tools for brainstorming, improving workflow efficiency, and boosting productivity. Fast learner who adapts quickly to new technologies.</p>
+
+      <!-- EXPERIENCE -->
+      <section aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title">
+          <span data-lang="id">PENGALAMAN KERJA</span>
+          <span data-lang="en">WORK EXPERIENCE</span>
+        </h2>
+
+        <div class="role">
+          <div class="row">
+            <strong>PT. Mitra Kasih Perkasa (MKP)</strong>
+            <strong>
+              <span data-lang="id">Semarang, Jawa Tengah</span>
+              <span data-lang="en">Semarang, Central Java, Indonesia</span>
+            </strong>
+          </div>
+          <div class="row">
+            <span class="job">Junior Software Engineer</span>
+            <span>
+              <span data-lang="id">Jul 2026 - sekarang</span>
+              <span data-lang="en">Jul 2026 - Present</span>
+            </span>
+          </div>
+        </div>
+        <ul class="bullets" data-lang="id">
+          <li>Mengembangkan dan menyempurnakan fitur pada sistem ERP internal untuk mendukung proses bisnis pada modul Sales, Inventory, Fixed Asset, Cashflow, dan Warehouse.</li>
+          <li>Menangani pengembangan frontend mulai dari analisis kebutuhan, implementasi antarmuka, pengelolaan state, integrasi REST API, validasi business logic, hingga debugging.</li>
+          <li>Mengimplementasikan fitur kompleks seperti pencarian dan filter data, tabel dengan pagination dan selection, role-based access, proses approval, serta reporting PDF.</li>
+          <li>Berkontribusi dalam pengembangan REST API menggunakan Golang serta melakukan investigasi terhadap permasalahan query PostgreSQL dan stored function.</li>
+          <li>Tech Stack: Next.js, TypeScript, PrimeReact, Zustand, Golang, PostgreSQL, JasperSoft, GitLab, dan Docker.</li>
+        </ul>
+        <ul class="bullets" data-lang="en">
+          <li>Developed and enhanced features in the internal ERP system supporting business operations across Sales, Inventory, Fixed Asset, Cashflow, and Warehouse modules.</li>
+          <li>Handled end-to-end frontend development from requirement analysis, UI implementation, state management, and REST API integration to business logic validation and debugging.</li>
+          <li>Implemented complex features including search and filtering, tables with pagination and row selection, role-based access control, approval workflows, and PDF reporting.</li>
+          <li>Contributed to REST API development using Golang and investigated PostgreSQL query and stored function issues.</li>
+          <li>Tech Stack: Next.js, TypeScript, PrimeReact, Zustand, Golang, PostgreSQL, JasperSoft, GitLab, and Docker.</li>
+        </ul>
+
+        <div class="role">
+          <div class="row">
+            <strong>PT. Mitra Kasih Perkasa (MKP)</strong>
+            <strong>
+              <span data-lang="id">Semarang, Jawa Tengah</span>
+              <span data-lang="en">Semarang, Central Java, Indonesia</span>
+            </strong>
+          </div>
+          <div class="row">
+            <span class="job">Frontend Engineer Internship</span>
+            <span>Jul 2025 - Jul 2026</span>
+          </div>
+        </div>
+        <ul class="bullets" data-lang="id">
+          <li>Mengembangkan frontend untuk berbagai modul pada sistem ERP internal berdasarkan prototipe dan kebutuhan bisnis perusahaan.</li>
+          <li>Mengembangkan frontend PTMS yang mencakup Master Data, Workspace, Kanban board, Epic, task, subtask, attachment, dan pelacakan progres.</li>
+          <li>Mengintegrasikan frontend dengan REST API menggunakan Next.js dan TypeScript, serta berkontribusi pada backend master data menggunakan Golang dan PostgreSQL.</li>
+        </ul>
+        <ul class="bullets" data-lang="en">
+          <li>Developed frontend interfaces for various modules of the internal ERP system based on prototypes and business requirements.</li>
+          <li>Built the PTMS frontend covering Master Data, Workspace, Kanban board, Epics, tasks, subtasks, attachments, and progress tracking.</li>
+          <li>Integrated frontend applications with REST APIs using Next.js and TypeScript, and contributed to master data backend services using Golang and PostgreSQL.</li>
+        </ul>
+      </section>
+
+      <!-- EDUCATION -->
+      <section aria-labelledby="education-title">
+        <h2 class="section-title" id="education-title">
+          <span data-lang="id">PENDIDIKAN</span>
+          <span data-lang="en">EDUCATION</span>
+        </h2>
+
+        <div class="role">
+          <div class="row">
+            <strong>SMK NEGERI 6</strong>
+            <strong>
+              <span data-lang="id">Surakarta, Jawa Tengah</span>
+              <span data-lang="en">Surakarta, Central Java, Indonesia</span>
+            </strong>
+          </div>
+          <div class="row">
+            <span>
+              <span data-lang="id">Rekayasa Perangkat Lunak (RPL)</span>
+              <span data-lang="en">Software Engineering (Vocational High School)</span>
+            </span>
+            <span>Jun 2023 - Jun 2026</span>
+          </div>
+        </div>
+        <ul class="bullets" data-lang="id">
+          <li>Mengembangkan game menggunakan C# dan Unity dengan menerapkan scripting, pengelolaan GameObject, perpindahan scene, dan interaksi pemain.</li>
+          <li>Membuat game berbasis web menggunakan JavaScript dan Canvas API untuk mengatur tampilan, animasi, kontrol pemain, dan logika permainan.</li>
+          <li>Mengembangkan aplikasi kasir laundry berbasis Android menggunakan Kotlin dan Jetpack Compose, mencakup pencatatan pelanggan, layanan laundry, perhitungan transaksi, dan pencetakan struk.</li>
+          <li>Membangun website pemesanan tiket bioskop menggunakan Laravel, mencakup pengelolaan film, jadwal tayang, transaksi pemesanan, serta pembuatan dan pencetakan tiket.</li>
+        </ul>
+        <ul class="bullets" data-lang="en">
+          <li>Developed games using C# and Unity, implementing scripting, GameObject management, scene transitions, and player interactions.</li>
+          <li>Created web-based games using JavaScript and the Canvas API to handle rendering, animations, player controls, and game logic.</li>
+          <li>Built an Android laundry point-of-sale app using Kotlin and Jetpack Compose, featuring customer records, laundry services, transaction calculations, and receipt printing.</li>
+          <li>Developed a cinema ticket booking website using Laravel, covering movie management, showtimes, booking transactions, and ticket generation/printing.</li>
+        </ul>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section aria-labelledby="technical-title">
+        <h2 class="section-title" id="technical-title">
+          <span data-lang="id">KEAHLIAN TEKNIS</span>
+          <span data-lang="en">TECHNICAL SKILLS</span>
+        </h2>
+        <div class="skills">
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">
+              <span data-lang="id">Bahasa pemrograman:</span>
+              <span data-lang="en">Programming Languages:</span>
+            </span>
+            <span class="value">JavaScript, TypeScript, Golang, Python, PHP (Vanilla), SQL, C#, C++, Java</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">Frontend:</span>
+            <span class="value">HTML, CSS, Tailwind CSS, React.js, Next.js, Vue.js, Laravel, PrimeReact, PrimeFlex, Material UI</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">Backend:</span>
+            <span class="value">Echo, REST API, JWT Authentication, CRUD, API Integration</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">
+              <span data-lang="id">Basis Data:</span>
+              <span data-lang="en">Databases:</span>
+            </span>
+            <span class="value">MySQL, PostgreSQL, NeonPostgres, Supabase, Firebase, Stytch, CloudFlare D1</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">Tools:</span>
+            <span class="value">Git, GitLab, GitHub, Jira, Trello, Jaspersoft Studio, VS Code, Docker Desktop, Laragon, Notion, Figma, Vercel, Postman, pgAdmin, Netlify, Cloudflare</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">AI &amp; Productivity:</span>
+            <span class="value">Claude Code, Kimi AI, DeepSeek, Gemini, NotebookLM, Codex, GitHub Copilot</span>
+          </div>
+          <div class="skill">
+            <span class="dot">•</span>
+            <span class="label">
+              <span data-lang="id">Bahasa:</span>
+              <span data-lang="en">Languages:</span>
+            </span>
+            <span class="value">
+              <span data-lang="id">Indonesia (Fasih), Inggris (Menengah - membaca &amp; menulis)</span>
+              <span data-lang="en">Indonesian (Native/Fluent), English (Intermediate - reading &amp; writing)</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOFT SKILLS -->
+      <section aria-labelledby="nontechnical-title">
+        <h2 class="section-title" id="nontechnical-title">
+          <span data-lang="id">KEAHLIAN NON TEKNIS</span>
+          <span data-lang="en">SOFT SKILLS</span>
+        </h2>
+        <div class="soft-skills" data-lang="id">
+          <div class="cell">•&nbsp;Kreatif dan inovatif</div><div class="cell">•&nbsp;Adaptif terhadap perubahan</div>
+          <div class="cell">•&nbsp;Kerja efektif dalam tim</div><div class="cell">•&nbsp;Berpikir sistematis dan detail oriented</div>
+          <div class="cell">•&nbsp;Manajemen waktu yang baik</div><div class="cell">•&nbsp;Kolaborasi lintas tim</div>
+          <div class="cell">•&nbsp;Problem solving yang baik</div><div class="cell">•&nbsp;Komunikatif dan mudah bekerja sama</div>
+        </div>
+        <div class="soft-skills" data-lang="en">
+          <div class="cell">•&nbsp;Creative and innovative</div><div class="cell">•&nbsp;Adaptable to change</div>
+          <div class="cell">•&nbsp;Effective team player</div><div class="cell">•&nbsp;Systematic thinking &amp; detail-oriented</div>
+          <div class="cell">•&nbsp;Strong time management</div><div class="cell">•&nbsp;Cross-functional collaboration</div>
+          <div class="cell">•&nbsp;Strong problem-solving skills</div><div class="cell">•&nbsp;Communicative and collaborative</div>
+        </div>
+      </section>
+    </article>
+
+    <!-- PAGE 2: PORTFOLIO -->
+    <article class="page" aria-label="Halaman kedua" aria-labelledby="portfolio-title">
+      <h2 class="section-title" id="portfolio-title" style="margin-top: 0;">
+        <span data-lang="id">PORTOFOLIO</span>
+        <span data-lang="en">PORTFOLIO</span>
+      </h2>
+      <section aria-label="Daftar portofolio">
+
+        <!-- Liekuang Academy -->
+        <div class="project">
+          <div class="project-heading">
+            <span class="project-name">Fullstack Engineer – Liekuang Academy <span class="confidential">(CONFIDENTIAL)</span></span>
+            <span class="date">
+              <span data-lang="id">Maret 2026 – April 2026</span>
+              <span data-lang="en">March 2026 – April 2026</span>
+            </span>
+          </div>
+          <div class="project-copy" data-lang="id">
+            <p>Mengembangkan aplikasi web full-stack menggunakan <strong>Inertia.js</strong> pada sisi frontend dan <strong>Laravel</strong> sebagai backend. Sistem ini dirancang untuk membantu proses <strong>tracking dan evaluasi kinerja staff</strong>, sehingga cashier dapat melihat hasil penilaian sebagai pertimbangan dalam menentukan staff yang paling sesuai untuk menangani pelanggan.</p>
+            <p>Mengembangkan alur sistem secara <strong>end-to-end</strong>, mulai dari pengelolaan data staff dan mentor, proses evaluasi dan pemberian penilaian oleh mentor kepada staff, hingga fitur <strong>real-time communication/chat antara mentor dan staff</strong>. Sistem ini membantu proses pemantauan perkembangan staff menjadi lebih terstruktur serta mendukung pengambilan keputusan berdasarkan data penilaian yang tersedia.</p>
+          </div>
+          <div class="project-copy" data-lang="en">
+            <p>Developed a full-stack web application using <strong>Inertia.js</strong> on the frontend and <strong>Laravel</strong> on the backend. The system is designed to support <strong>staff performance tracking and evaluation</strong>, enabling cashiers to review assessment results when assigning the most suitable staff to customers.</p>
+            <p>Built the system flow <strong>end-to-end</strong>, from staff and mentor data management, mentor evaluation and scoring workflows, to <strong>real-time communication/chat between mentors and staff</strong>. This streamlined staff progress monitoring and enabled data-driven decision-making.</p>
+          </div>
+        </div>
+
+        <!-- Cashora One -->
+        <div class="project">
+          <div class="project-heading">
+            <span class="project-name">Fullstack Engineer – Cashora One</span>
+            <span class="date">
+              <span data-lang="id">Juni 2026 – Juli 2026</span>
+              <span data-lang="en">June 2026 – July 2026</span>
+            </span>
+          </div>
+          <div class="project-copy" data-lang="id">
+            <p>Mengembangkan aplikasi <strong>personal finance management</strong> secara full-stack menggunakan <strong>Next.js, TypeScript, Supabase, dan Tailwind CSS</strong>. Cashora One dirancang untuk membantu pengguna mencatat, mengelola, dan memantau kondisi keuangan pribadi melalui satu platform yang sederhana dan mudah digunakan.</p>
+            <p class="links">Mengembangkan fitur secara <strong>end-to-end</strong>, mencakup autentikasi pengguna, pencatatan pemasukan dan pengeluaran, pengelolaan anggaran, kategorisasi transaksi, serta dashboard untuk menampilkan ringkasan dan arus keuangan pengguna. Sistem juga dikembangkan untuk memberikan pengalaman pengelolaan keuangan yang lebih terstruktur sehingga pengguna dapat memahami pola pengeluaran dan mengontrol anggaran dengan lebih baik.<br><strong>Link Project Live:</strong> <a href="https://cashora-one.vercel.app/">https://cashora-one.vercel.app</a><br><strong>Github:</strong> <a href="https://github.com/SammdoDev/cashora-one">https://github.com/SammdoDev/cashora-one</a></p>
+          </div>
+          <div class="project-copy" data-lang="en">
+            <p>Developed a full-stack <strong>personal finance management</strong> application using <strong>Next.js, TypeScript, Supabase, and Tailwind CSS</strong>. Cashora One is designed to help users record, manage, and monitor their personal finances in a single, intuitive platform.</p>
+            <p class="links">Built features <strong>end-to-end</strong>, including user authentication, income and expense tracking, budget management, transaction categorization, and a dashboard displaying financial summaries and cash flow. The system provides a structured finance experience so users can better understand spending patterns and control budgets.<br><strong>Live Project Link:</strong> <a href="https://cashora-one.vercel.app/">https://cashora-one.vercel.app</a><br><strong>Github:</strong> <a href="https://github.com/SammdoDev/cashora-one">https://github.com/SammdoDev/cashora-one</a></p>
+          </div>
+        </div>
+
+        <!-- ERP Internal MKP -->
+        <div class="project">
+          <div class="project-heading">
+            <span class="project-name">Junior Software Engineer – ERP Internal Mitra Kasih Perkasa <span class="confidential">(CONFIDENTIAL)</span></span>
+            <span class="date">
+              <span data-lang="id">Juli 2025 – Sekarang</span>
+              <span data-lang="en">July 2025 – Present</span>
+            </span>
+          </div>
+          <div class="project-copy" data-lang="id">
+            <p>Mengembangkan dan memelihara sistem <strong>ERP internal</strong> yang mendukung operasional perusahaan, dengan fokus untuk modul <strong>Inventory</strong>, <strong>Sales</strong>, <strong>Purchasing</strong>, dan <strong>Cashflow</strong>. Mengembangkan frontend menggunakan Next.js (TypeScript), membangun REST API dengan Golang, serta merancang dan mengoptimalkan database PostgreSQL. Terlibat dalam pengelolaan role-based access dan validasi business logic yang kompleks. Melakukan debugging dan root cause analysis terhadap error SQL dan stored function, serta mengimplementasikan reporting PDF untuk kebutuhan operasional. Sistem bersifat internal dan tidak dipublikasikan karena kebijakan perusahaan.</p>
+          </div>
+          <div class="project-copy" data-lang="en">
+            <p>Developed and maintained an <strong>internal ERP system</strong> supporting company operations, focusing on the <strong>Inventory</strong>, <strong>Sales</strong>, <strong>Purchasing</strong>, and <strong>Cashflow</strong> modules. Built the frontend using Next.js (TypeScript), developed REST APIs with Golang, and designed/optimized PostgreSQL databases. Contributed to role-based access control and complex business logic validation. Conducted debugging and root cause analysis for SQL and stored function errors, and implemented PDF reporting for operational needs. Internal system—not publicly available due to company policy.</p>
+          </div>
+        </div>
+
+        <!-- PTMS Internal MKP -->
+        <div class="project">
+          <div class="project-heading">
+            <span class="project-name">Junior Software Engineer – PTMS Internal Mitra Kasih Perkasa <span class="confidential">(CONFIDENTIAL)</span></span>
+            <span class="date">
+              <span data-lang="id">September 2025 – Januari 2026</span>
+              <span data-lang="en">September 2025 – January 2026</span>
+            </span>
+          </div>
+          <div class="project-copy" data-lang="id">
+            <p>Mengembangkan frontend <strong>PTMS</strong> (Project Task Management System), sistem manajemen tugas internal serupa <strong>Jira</strong>, yang mencakup Master Data, <strong>Workspace</strong>, <strong>Kanban board</strong>, Epic, task, subtask, attachment, dan pemantauan progres menggunakan Next.js dan TypeScript. Turut mengembangkan backend untuk beberapa master data menggunakan <strong>Golang</strong> dan <strong>PostgreSQL</strong>. Sistem tidak dipublikasikan karena kebijakan perusahaan.</p>
+          </div>
+          <div class="project-copy" data-lang="en">
+            <p>Developed the frontend for <strong>PTMS</strong> (Project Task Management System), an internal task management platform similar to <strong>Jira</strong>, featuring Master Data, <strong>Workspaces</strong>, <strong>Kanban boards</strong>, Epics, tasks, subtasks, attachments, and progress tracking using Next.js and TypeScript. Also contributed to backend development for several master data services using <strong>Golang</strong> and <strong>PostgreSQL</strong>. Internal system—not publicly available due to company policy.</p>
+          </div>
+        </div>
+
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
