@@ -131,7 +131,7 @@
     .soft-skills .cell { display: flex; gap: 6pt; }
 
     /* ---------- portfolio project entries ---------- */
-    .project { margin-top: 16pt; }
+    .project { margin-top: 14pt; }
     .project:first-child { margin-top: 0; }
     .project-heading {
       display: flex;
@@ -145,7 +145,7 @@
     .project-heading .confidential { font-weight: bold; }
     .project-heading .date { white-space: nowrap; text-align: right; }
     .project-copy { margin-top: 4pt; padding-left: 14pt; text-align: justify; }
-    .project-copy p { margin-bottom: 6pt; }
+    .project-copy p { margin-bottom: 5pt; }
     .project-copy p:last-child { margin-bottom: 0; }
 
     @media print {
@@ -178,8 +178,8 @@
       </header>
 
       <!-- SUMMARY -->
-      <p class="summary" data-lang="id">Junior Software Engineer dengan pengalaman mengembangkan aplikasi web terkhusus sistem ERP internal perusahaan dan aplikasi penunjang bisnis untuk perusahaan. Berpengalaman menggunakan Go, TypeScript, Next.js, React.js, PHP, Laravel, dll dalam pengembangan aplikasi web yang scalable dan maintainable. Terbiasa memanfaatkan AI coding tools untuk brainstorming, menunjang efisiensi kerja, dan meningkatkan produktivitas. Memiliki kemampuan belajar yang cepat dan adaptif terhadap teknologi baru.</p>
-      <p class="summary" data-lang="en">Junior Software Engineer experienced in developing web applications, particularly internal company ERP systems and business support tools. Skilled in Go, TypeScript, Next.js, React.js, PHP, and Laravel for building scalable and maintainable web applications. Regularly leverages AI coding tools for brainstorming, improving workflow efficiency, and boosting productivity. Fast learner who adapts quickly to new technologies.</p>
+      <p class="summary" data-lang="id">Junior Software Engineer dengan pengalaman mengembangkan aplikasi web terkhusus sistem ERP internal perusahaan, platform trading otomatis, dan pipeline konten berbasis AI. Berpengalaman menggunakan Go, TypeScript, Next.js, React.js, PHP, Laravel, dan PostgreSQL dalam pengembangan aplikasi web yang scalable dan maintainable. Terbiasa memanfaatkan AI coding tools serta membangun alur kerja agentic untuk efisiensi dan produktivitas. Memiliki kemampuan belajar yang cepat dan adaptif terhadap teknologi baru.</p>
+      <p class="summary" data-lang="en">Junior Software Engineer experienced in developing web applications, particularly internal company ERP systems, automated trading platforms, and AI-driven content pipelines. Skilled in Go, TypeScript, Next.js, React.js, PHP, Laravel, and PostgreSQL for building scalable and maintainable web applications. Regularly builds agentic workflows and leverages AI coding tools to boost efficiency and productivity. Fast learner who adapts quickly to new technologies.</p>
 
       <!-- EXPERIENCE -->
       <section aria-labelledby="experience-title">
@@ -199,8 +199,8 @@
           <div class="row">
             <span class="job">Junior Software Engineer</span>
             <span>
-              <span data-lang="id">Jul 2026 - sekarang</span>
-              <span data-lang="en">Jul 2026 - Present</span>
+              <span data-lang="id">Jul 2026 - Okt 2026</span>
+              <span data-lang="en">Jul 2026 - Oct 2026</span>
             </span>
           </div>
         </div>
@@ -250,6 +250,32 @@
           <span data-lang="id">PENDIDIKAN</span>
           <span data-lang="en">EDUCATION</span>
         </h2>
+
+        <div class="role">
+          <div class="row">
+            <strong>Universitas Terbuka Indonesia</strong>
+            <strong>
+              <span data-lang="id">Remote (Online)</span>
+              <span data-lang="en">Remote (Online)</span>
+            </strong>
+          </div>
+          <div class="row">
+            <span>
+              <span data-lang="id">S1 Sistem Informasi</span>
+              <span data-lang="en">Bachelor's Degree in Management Information Systems</span>
+            </span>
+            <span>
+              <span data-lang="id">2026 - Sekarang</span>
+              <span data-lang="en">2026 - Present</span>
+            </span>
+          </div>
+        </div>
+        <ul class="bullets" data-lang="id">
+          <li>Menempuh pendidikan jarak jauh (online) secara fleksibel sambil aktif bekerja dan mengembangkan proyek rekayasa perangkat lunak secara penuh waktu.</li>
+        </ul>
+        <ul class="bullets" data-lang="en">
+          <li>Pursuing a remote undergraduate degree part-time, enabling full-time engineering availability and flexible overlap with international teams.</li>
+        </ul>
 
         <div class="role">
           <div class="row">
@@ -367,6 +393,25 @@
       </h2>
       <section aria-label="Daftar portofolio">
 
+        <!-- Nexus Ops -->
+        <div class="project">
+          <div class="project-heading">
+            <span class="project-name">Fullstack &amp; AI Systems Engineer – Nexus Ops</span>
+            <span class="date">
+              <span data-lang="id">2026 – Sekarang</span>
+              <span data-lang="en">2026 – Present</span>
+            </span>
+          </div>
+          <div class="project-copy" data-lang="id">
+            <p>Merancang dan membangun <strong>Nexus Ops</strong>, platform operasi pribadi berbasis <strong>AI agentic</strong> yang menggabungkan sistem <strong>automated multi-market trading</strong> (Binance Spot &amp; Futures) dengan <strong>Content Studio &amp; multi-platform clipping pipeline</strong> menggunakan <strong>Go (api-go), PostgreSQL, Docker Compose, Next.js, dan TypeScript</strong>.</p>
+            <p>Pada sisi trading, mengembangkan worker eksekusi otomatis dengan manajemen risiko ketat (isolated margin, batas leverage, position sizing berbasis saldo, dan isolasi error API), serta dashboard real-time untuk pemantauan PnL, order, dan terminal broker. Pada sisi AI &amp; konten, membangun alur kerja otomatis untuk perencaan konten, pipeline clipping lintas platform (YouTube, TikTok, Instagram, Facebook), serta sinkronisasi distribusi akun.</p>
+          </div>
+          <div class="project-copy" data-lang="en">
+            <p>Architected and built <strong>Nexus Ops</strong>, an <strong>AI-agentic operations platform</strong> combining an <strong>automated multi-market trading engine</strong> (Binance Spot &amp; Futures) with a <strong>Content Studio &amp; multi-platform clipping pipeline</strong> using <strong>Go (api-go), PostgreSQL, Docker Compose, Next.js, and TypeScript</strong>.</p>
+            <p>On the trading side, engineered automated execution workers with strict risk controls (isolated margin, leverage caps, balance-aware sizing, and API fault isolation), alongside a real-time dashboard for PnL monitoring, order tracking, and broker terminal execution. On the AI &amp; content side, built automated workflows for content planning, cross-platform clipping pipelines (YouTube, TikTok, Instagram, Facebook), and account distribution routing.</p>
+          </div>
+        </div>
+
         <!-- Liekuang Academy -->
         <div class="project">
           <div class="project-heading">
@@ -410,8 +455,8 @@
           <div class="project-heading">
             <span class="project-name">Junior Software Engineer – ERP Internal Mitra Kasih Perkasa <span class="confidential">(CONFIDENTIAL)</span></span>
             <span class="date">
-              <span data-lang="id">Juli 2025 – Sekarang</span>
-              <span data-lang="en">July 2025 – Present</span>
+              <span data-lang="id">Juli 2025 – Okt 2026</span>
+              <span data-lang="en">July 2025 – Oct 2026</span>
             </span>
           </div>
           <div class="project-copy" data-lang="id">
